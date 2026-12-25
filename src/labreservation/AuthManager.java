@@ -1,44 +1,100 @@
 package labreservation;
+
 import java.util.ArrayList;
+
 public class AuthManager {
-    private ArrayList<user> users;
-    public AuthManager(){
-        users = new ArrayList<user>();
+
+    private ArrayList<User> users;
+
+    public AuthManager() {
+        users = new ArrayList<User>();
     }
-    public void registerStudent(String username, String password){
-        if(findUser(username)!=null){
-            System.out.println("Username already exists.");
-            return;
+    public void registerStudent(String userId, String fullName,
+                                String username, String password,
+                                String studentId, String department) {
+
+        if (userId == null || userId.trim().isEmpty() ||
+            fullName == null || fullName.trim().isEmpty() ||
+            username == null || username.trim().isEmpty() ||
+            password == null || password.trim().isEmpty() ||
+            studentId == null || studentId.trim().isEmpty() ||
+            department == null || department.trim().isEmpty()) {
+
+            throw new IllegalArgumentException("All fields are required!");
         }
-        users.add(new student(username,password));
-        System.out.println("Student registered successfully."); 
-    }
-    public void registerAdmin(String username, String password){
-        if(findUser(username)!=null){
-            System.out.println("Username already exists.");
-            return;
+
+        if (findUser(username) != null) {
+            throw new IllegalArgumentException("Username already exists!");
         }
-        users.add(new Admin(username,password));
-        System.out.println("Admin registered successfully."); 
+
+        for (User user : users) {
+            if (user instanceof Student) {
+                Student student = (Student) user;
+
+                if (student.getStudentId().equals(studentId)) {
+                    throw new IllegalArgumentException("Student ID already exists!");
+                }
+            }
+        }
+
+        Student student = new Student(userId, fullName, username,
+                                      password, studentId, department);
+
+        users.add(student);
     }
-    public user login(String username, String password)
-     throws InvalidLoginException{
-        user user = findUser(username);
-        if(user!=null && user.checkPassword(password)){
+    public void registerAdmin(String userId, String fullName,
+                              String username, String password,
+                              String staffId) {
+
+        if (userId == null || userId.trim().isEmpty() ||
+            fullName == null || fullName.trim().isEmpty() ||
+            username == null || username.trim().isEmpty() ||
+            password == null || password.trim().isEmpty() ||
+            staffId == null || staffId.trim().isEmpty()) {
+
+            throw new IllegalArgumentException("All fields are required!");
+        }
+
+        if (findUser(username) != null) {
+            throw new IllegalArgumentException("Username already exists!");
+        }
+
+        Admin admin = new Admin(userId, fullName, username,
+                                password, staffId);
+
+        users.add(admin);
+    }
+
+   
+    public User login(String username, String password)
+            throws InvalidLoginException {
+
+        if (username == null || username.trim().isEmpty() ||
+            password == null || password.trim().isEmpty()) {
+
+            throw new InvalidLoginException("Please enter username and password!");
+        }
+
+        User user = findUser(username);
+
+        if (user != null && user.checkPassword(password)) {
             return user;
         }
-        throw new InvalidLoginException("Invalid username or password.");
+
+        throw new InvalidLoginException("Invalid username or password!");
     }
-    private user findUser(String username){
-        for(user user: users){
-            if(user.getUsername().equals(username)){
+
+    private User findUser(String username) {
+
+        for (User user : users) {
+            if (user.getUsername().equals(username)) {
                 return user;
             }
         }
+
         return null;
     }
-    public ArrayList<user> getUsers(){
-        return new ArrayList<user>(users);
+    public ArrayList<User> getAllUsers() {
+        return new ArrayList<User>(users);
     }
 }
-
