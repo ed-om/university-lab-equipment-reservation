@@ -1,8 +1,8 @@
 package labreservation;
 
 public class InvalidLoginException extends Exception {
-    public InvalidLoginException(String message){
+
+    public InvalidLoginException(String message) {
         super(message);
     }
-    
 }
