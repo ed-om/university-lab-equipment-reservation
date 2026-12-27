@@ -44,4 +44,7 @@ for (User u : authManager.getAllUsers()){
     + ", Pending: " + getPendingReservations().size()
     + ", Students: " + students;
 }
+public boolean isAdmin(User user) {
+    return user != null && user.getRole().equals("ADMIN");
+}
 }
