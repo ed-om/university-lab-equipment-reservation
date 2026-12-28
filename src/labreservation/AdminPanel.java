@@ -17,6 +17,20 @@ public class AdminPanel extends JPanel {
             String[] columns = {"ID", "STUDENT", "RESOURCE", "DATE", "TIME", "STATUS"};
             model = new DefaultTableModel(columns, 0);
             JTable table = new JTable(model);
-            add(new JScrollPane(table), BorderLayout.CENTER); 
+            add(new JScrollPane(table), BorderLayout.CENTER);
+            refresh(); 
         }
+public void refresh() {
+    model.setRowCount(0);
+    for (Reservation r : adminManager.getPendingReservations()){
+        model.addRow(new Object[] {
+            r.getReservationId(),
+            r.getStudent().getFullName(),
+            r.getResource().getName(),
+            r.getDate(),
+            r.getStartTime() + "-" + r.getEndTime(),
+            r.getStatus()
+        });
+        }
+    }
 }
