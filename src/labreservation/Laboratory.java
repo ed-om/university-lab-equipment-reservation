@@ -1,5 +1,5 @@
 
-package resource;
+package labreservation;
 
 public class Laboratory extends Resource {
     private int capacity;

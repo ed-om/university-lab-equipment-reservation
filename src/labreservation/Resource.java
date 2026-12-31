@@ -1,5 +1,5 @@
 
-package resource;
+package labreservation;
 
 public abstract class Resource {
     private String resourceId;

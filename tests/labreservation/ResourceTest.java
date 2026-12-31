@@ -1,4 +1,4 @@
-package resource;
+package labreservation;
 
 public class ResourceTest {
     public static void main(String[] args) {

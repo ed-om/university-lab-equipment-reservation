@@ -1,5 +1,5 @@
 
-package resource;
+package labreservation;
 
 public class Equipment extends Resource {
     private String equipmentType;
